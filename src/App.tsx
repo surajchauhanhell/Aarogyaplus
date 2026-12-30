@@ -81,7 +81,7 @@ function Header({ lang, t, change, savedCount }: { lang: Language; t: (key: stri
     <header className="site-header">
       <div className="container header-main">
         <Link to="/" className="brand" aria-label="AarogyaPlus homepage"><img src="/logo.svg" alt="AarogyaPlus" /></Link>
-        <form className="header-search" role="search" onSubmit={submitSearch}><Search size={19} /><input aria-label="Search products" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t('search')} /><button aria-label="Submit search"><ArrowRight size={18} /></button></form>
+        <form className="header-search" role="search" onSubmit={submitSearch}><Search size={19} /><input aria-label="Search products" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t('search')} /><button aria-label={query.trim() ? 'Submit product search' : 'Open product search'}><span className="desktop-search-icon"><ArrowRight size={18} /></span><span className="mobile-search-label"><Search size={19} /><span>Search</span></span></button></form>
         <div className="header-actions"><Link to="/contact" className="header-contact"><span className="action-icon"><Phone size={18} /></span><span><small>Have a question?</small><b>{t('contactPharmacy')}</b></span></Link><Link to="/products?saved=1" className="saved-shortcut" aria-label={`${savedCount} saved products`}><Heart size={20} />{savedCount > 0 && <i>{savedCount}</i>}</Link><Link to="/pharmacy-information" className="location-shortcut"><MapPin size={20} /></Link></div>
         <button className="menu-toggle" onClick={() => setMenuOpen((open) => !open)} aria-expanded={menuOpen} aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}>{menuOpen ? <X /> : <Menu />}</button>
       </div>
@@ -90,7 +90,7 @@ function Header({ lang, t, change, savedCount }: { lang: Language; t: (key: stri
     <AnimatePresence>{menuOpen && <motion.div className="mobile-drawer" role="region" aria-label="Navigation menu" initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 24 }}>
       <div className="drawer-top"><strong>Explore AarogyaPlus</strong><button onClick={() => setMenuOpen(false)} aria-label="Close menu"><X /></button></div>{navItems.map(([path, key]) => <NavLink key={path} to={path} end={path === '/'} onClick={() => setMenuOpen(false)}>{t(key)}<ArrowRight size={17} /></NavLink>)}<Link to="/prescription-policy" onClick={() => setMenuOpen(false)}>Prescription policy <ArrowRight size={17} /></Link><Link to="/products?saved=1" onClick={() => setMenuOpen(false)}>Saved products <Heart size={17} /></Link>
     </motion.div>}</AnimatePresence>
-    <div className="mobile-bottom-nav" aria-label="Quick navigation"><NavLink to="/" end><span>⌂</span>Home</NavLink><NavLink to="/products"><ShoppingBag size={20} />Products</NavLink><button onClick={() => navigate('/products')}><Search size={20} />Search</button><NavLink to="/contact"><Phone size={19} />Contact</NavLink><button onClick={() => setMenuOpen(true)}><Menu size={20} />More</button></div>
+    <div className="mobile-bottom-nav" aria-label="Quick navigation"><NavLink to="/" end><span>⌂</span>Home</NavLink><NavLink to="/products"><ShoppingBag size={20} />Products</NavLink><NavLink to="/contact"><Phone size={19} />Contact</NavLink></div>
   </>;
 }
 
